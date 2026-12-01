@@ -398,9 +398,7 @@ For changes to model training or evaluation, include the dataset split, checkpoi
 
 ## Project Team
 
-**CropVeyra AI** is an academic project developed by a two-member team from the Department of Computer Science and Engineering, East West University.
-
-### Project Contributors
+**CropVeyra AI** is an academic project developed by 
 
 - **Fahim Abrar Chowdhury** — [GitHub Profile](https://github.com/samifahim07)
 
