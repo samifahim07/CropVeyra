@@ -1,0 +1,1040 @@
+/* =========================================
+   CROPVEYRA ABOUT PAGE
+   IMAGE-BASED PREMIUM AGRITECH DESIGN
+========================================= */
+
+.cv-about-page {
+  --cv-green: #17633e;
+  --cv-dark: #103d2c;
+  --cv-deep: #082d20;
+  --cv-light: #eaf5e9;
+  --cv-lime: #a8ed70;
+  --cv-text: #193e2e;
+  --cv-muted: #75847a;
+
+  width: 100%;
+  overflow: hidden;
+  background: #f8faf6;
+  color: var(--cv-text);
+}
+
+.cv-about-page *,
+.cv-about-page *::before,
+.cv-about-page *::after {
+  box-sizing: border-box;
+}
+
+.cv-about-shell {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.cv-about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 78px 0 86px;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(67, 151, 83, .18), transparent 30%),
+    linear-gradient(120deg, #f8fbf5, #edf6eb);
+}
+
+.cv-about-hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -160px;
+  bottom: -230px;
+  border: 1px solid rgba(35, 119, 67, .12);
+  border-radius: 50%;
+}
+
+.cv-about-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 54px;
+}
+
+.cv-about-eyebrow,
+.cv-about-section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #32844d;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: .4px;
+}
+
+.cv-about-eyebrow {
+  padding: 10px 15px;
+  border: 1px solid #d8ead5;
+  border-radius: 30px;
+  background: #eaf5e9;
+}
+
+.cv-about-hero-copy h1 {
+  margin: 24px 0 18px;
+  color: var(--cv-dark);
+  font-size: clamp(36px, 4.1vw, 54px);
+  font-weight: 900;
+  line-height: 1.17;
+  letter-spacing: -1.5px;
+}
+
+.cv-about-hero-copy h1 span {
+  display: block;
+  color: #399b52;
+}
+
+.cv-about-hero-copy > p {
+  max-width: 540px;
+  color: #718077;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.cv-about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 29px;
+}
+
+.cv-about-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .25s ease;
+}
+
+.cv-about-btn.primary {
+  background: var(--cv-green);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(23, 99, 62, .15);
+}
+
+.cv-about-btn.primary:hover {
+  transform: translateY(-3px);
+  background: #0c492e;
+}
+
+.cv-about-btn.secondary {
+  border: 1px solid #d2e2d0;
+  background: #fff;
+  color: var(--cv-dark);
+}
+
+.cv-about-btn.secondary:hover {
+  border-color: #399b52;
+  transform: translateY(-3px);
+}
+
+.cv-about-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.cv-about-hero-trust span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #5c7763;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.cv-about-hero-trust svg {
+  flex-shrink: 0;
+  color: #399b52;
+}
+
+/* HERO IMAGE */
+
+.cv-about-hero-art {
+  position: relative;
+  min-width: 0;
+  min-height: 370px;
+  overflow: hidden;
+  border: 1px solid rgba(38, 111, 57, .13);
+  border-radius: 25px;
+  background: #dcebd7;
+  box-shadow: 0 22px 55px rgba(20, 71, 42, .13);
+  isolation: isolate;
+}
+
+.cv-about-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cv-about-hero-image-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(6, 42, 24, .02) 30%, rgba(6, 42, 24, .32) 100%);
+  pointer-events: none;
+}
+
+.cv-about-image-brand-card {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 40px);
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 13px;
+  background: rgba(10, 74, 45, .88);
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+  backdrop-filter: blur(10px);
+}
+
+.image-brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .15);
+  color: #c6f5bd;
+}
+
+.cv-about-image-brand-card strong,
+.cv-about-image-brand-card small {
+  display: block;
+}
+
+.cv-about-image-brand-card strong {
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.cv-about-image-brand-card small {
+  margin-top: 3px;
+  color: #d4e7d7;
+  font-size: 9px;
+}
+
+.image-brand-check {
+  flex-shrink: 0;
+  color: #a9ed70;
+}
+
+.cv-about-disease-panel {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  width: min(205px, calc(100% - 40px));
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 15px;
+  background: rgba(8, 57, 35, .88);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(12px);
+}
+
+.cv-about-disease-panel > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.disease-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, .78);
+  font-size: 10px;
+}
+
+.disease-option.active {
+  border-color: rgba(169, 237, 112, .5);
+  background: rgba(169, 237, 112, .16);
+  color: #fff;
+  font-weight: 800;
+}
+
+.disease-option-check {
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  color: #b9f49b;
+}
+
+.disease-option.active .disease-option-check {
+  border: 0;
+}
+
+/* COMMON SECTIONS */
+
+.cv-about-section {
+  padding: 100px 0;
+}
+
+.cv-about-centered-heading {
+  max-width: 700px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.cv-about-centered-heading h2 {
+  margin: 16px 0 12px;
+  color: var(--cv-dark);
+  font-size: clamp(26px, 3vw, 35px);
+  font-weight: 900;
+  letter-spacing: -.7px;
+}
+
+.cv-about-centered-heading p {
+  margin: 0;
+  color: var(--cv-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* STORY IMAGE AND CONTENT */
+
+.cv-about-story-section {
+  padding-top: 20px;
+}
+
+.cv-about-story-grid {
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.cv-about-story-visual {
+  position: relative;
+  padding: 0 20px 25px 0;
+}
+
+.cv-about-story-image {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border-radius: 25px;
+  background: #dcebd7;
+  box-shadow: 0 16px 40px rgba(20, 71, 42, .11);
+}
+
+.cv-about-story-image > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cv-about-story-image::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(5, 39, 24, .4));
+  pointer-events: none;
+}
+
+.cv-about-story-label {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border-radius: 11px;
+  background: #10442f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cv-about-story-badge {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: 35px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 15px;
+  border: 1px solid #e1eae0;
+  border-radius: 13px;
+  background: #fff;
+  color: #32834c;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 10px 25px rgba(20, 61, 43, .08);
+}
+
+.cv-about-story-content h2 {
+  margin: 17px 0;
+  color: var(--cv-dark);
+  font-size: clamp(28px, 3vw, 37px);
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.cv-about-story-content > p {
+  color: #77847a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.cv-about-story-points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.cv-about-story-points div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #355e43;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.cv-about-story-points svg {
+  flex-shrink: 0;
+  color: #39a65a;
+}
+
+/* MISSION / VISION */
+
+.cv-about-purpose {
+  padding: 90px 0;
+  background: #eef5eb;
+}
+
+.cv-about-purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 920px;
+  margin: auto;
+}
+
+.cv-about-purpose-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 245px;
+  padding: 30px;
+  border: 1px solid #dfebdc;
+  border-radius: 20px;
+  background: #fff;
+  transition: .3s ease;
+}
+
+.cv-about-purpose-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(20, 61, 43, .08);
+}
+
+.cv-about-purpose-card.featured {
+  border-color: #c5e2c2;
+  background: linear-gradient(145deg, #e4f3df, #fff);
+}
+
+.cv-about-purpose-card > span {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: #d4e6d1;
+  font-size: 31px;
+  font-weight: 900;
+}
+
+.purpose-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e9f5e6;
+  color: #28844b;
+}
+
+.cv-about-purpose-card h3 {
+  margin: 21px 0 10px;
+  color: #16442e;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.cv-about-purpose-card p {
+  color: #76847a;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* TECHNOLOGY */
+
+.cv-about-technology {
+  position: relative;
+  padding: 95px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(66, 160, 91, .17), transparent 30%),
+    #103d2c;
+}
+
+.cv-about-centered-heading.light h2 {
+  color: #fff;
+}
+
+.cv-about-centered-heading.light p {
+  color: #c0d2c4;
+}
+
+.cv-about-centered-heading.light .cv-about-section-tag {
+  color: #a9ed7c;
+}
+
+.cv-about-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.cv-about-tech-card {
+  position: relative;
+  min-height: 235px;
+  padding: 24px 20px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .055);
+  transition: .3s ease;
+}
+
+.cv-about-tech-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(169, 237, 124, .4);
+}
+
+.tech-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(169, 237, 124, .13);
+  color: #a9ed7c;
+}
+
+.cv-about-tech-card > span {
+  position: absolute;
+  top: 25px;
+  right: 20px;
+  color: rgba(255, 255, 255, .22);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.cv-about-tech-card h3 {
+  margin: 22px 0 11px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.cv-about-tech-card p {
+  color: #b7c9bc;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* FEATURES */
+
+.cv-about-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.cv-about-feature-card {
+  position: relative;
+  min-height: 220px;
+  padding: 25px 20px;
+  overflow: hidden;
+  border: 1px solid #e3ebe0;
+  border-radius: 17px;
+  background: #fff;
+  transition: .3s ease;
+}
+
+.cv-about-feature-card:hover {
+  transform: translateY(-6px);
+  border-color: #b7dbb5;
+  box-shadow: 0 12px 25px rgba(20, 61, 43, .07);
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eaf5e9;
+  color: #27834a;
+}
+
+.cv-about-feature-card h3 {
+  margin: 19px 0 9px;
+  color: #16442e;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.cv-about-feature-card p {
+  color: #7a877d;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.feature-number {
+  position: absolute;
+  right: 17px;
+  top: 17px;
+  color: #e5efe2;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+/* PROCESS */
+
+.cv-about-process {
+  padding: 90px 0;
+  background: #f0f6ed;
+}
+
+.cv-about-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.cv-about-step {
+  position: relative;
+  padding: 25px 18px;
+  border: 1px solid #e0e9dc;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.step-number {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  color: #c4e4be;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.step-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #eaf5e8;
+  color: #29854b;
+}
+
+.cv-about-step h3 {
+  margin: 20px 0 9px;
+  color: #16442e;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.cv-about-step p {
+  color: #78857b;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.step-arrow {
+  position: absolute;
+  top: 48%;
+  right: -19px;
+  z-index: 2;
+  color: #55a66b;
+}
+
+/* RESEARCH */
+
+.cv-about-research {
+  padding: 90px 0;
+  background: #fff;
+}
+
+.cv-about-research-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.cv-about-research-grid h2 {
+  margin: 17px 0;
+  color: #153d2e;
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.cv-about-research-grid > div:first-child > p {
+  color: #77847a;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.cv-about-research-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 25px;
+  border: 1px solid #e1ebdf;
+  border-radius: 18px;
+  background: #f8fbf6;
+}
+
+.cv-about-research-list div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  color: #355d43;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.cv-about-research-list svg {
+  flex-shrink: 0;
+  color: #369554;
+}
+
+/* RESPONSIBLE AI */
+
+.cv-about-responsible {
+  padding: 0 0 80px;
+}
+
+.cv-about-responsible-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid #dce9d8;
+  border-radius: 18px;
+  background: #eef6eb;
+}
+
+.responsible-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #dcefd8;
+  color: #27834a;
+}
+
+.cv-about-responsible-card > div:last-child > span {
+  color: #34834b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.cv-about-responsible-card h3 {
+  margin: 8px 0;
+  color: #17452f;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.cv-about-responsible-card p {
+  margin: 0;
+  color: #6f8173;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* CTA */
+
+.cv-about-cta {
+  padding: 20px 0 35px;
+}
+
+.cv-about-cta-card {
+  position: relative;
+  overflow: hidden;
+  padding: 70px 25px;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(107, 195, 102, .25), transparent 30%),
+    linear-gradient(125deg, #103d2c, #17633e);
+  color: #fff;
+  text-align: center;
+}
+
+.cta-decoration {
+  position: absolute;
+  top: -20px;
+  right: 7%;
+  color: rgba(255, 255, 255, .08);
+  transform: rotate(-15deg);
+}
+
+.cta-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b6ed8e;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.cv-about-cta-card h2 {
+  position: relative;
+  max-width: 720px;
+  margin: 20px auto 13px;
+  font-size: clamp(25px, 3.3vw, 37px);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.cv-about-cta-card p {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto;
+  color: #c5d8c9;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.cv-about-btn.cta-button {
+  position: relative;
+  margin-top: 27px;
+  background: #a9ed70;
+  color: #16452f;
+}
+
+.cv-about-btn.cta-button:hover {
+  transform: translateY(-4px);
+  background: #c0f493;
+}
+
+.cv-about-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 23px 0;
+  color: #829087;
+  font-size: 11px;
+}
+
+.cv-about-bottom-note svg {
+  color: #3c9856;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+  .cv-about-hero-grid {
+    gap: 28px;
+  }
+
+  .cv-about-tech-grid,
+  .cv-about-feature-grid,
+  .cv-about-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cv-about-story-grid {
+    gap: 35px;
+  }
+
+  .cv-about-hero-art {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 700px) {
+  .cv-about-shell {
+    width: calc(100% - 32px);
+  }
+
+  .cv-about-hero {
+    padding: 55px 0 65px;
+  }
+
+  .cv-about-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cv-about-hero-copy h1 {
+    font-size: 37px;
+  }
+
+  .cv-about-hero-art {
+    min-height: 340px;
+  }
+
+  .cv-about-story-grid,
+  .cv-about-research-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .cv-about-story-image {
+    min-height: 300px;
+  }
+
+  .cv-about-purpose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-about-section,
+  .cv-about-purpose,
+  .cv-about-technology,
+  .cv-about-process,
+  .cv-about-research {
+    padding: 65px 0;
+  }
+
+  .cv-about-responsible-card {
+    padding: 19px;
+    gap: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cv-about-hero-copy h1 {
+    font-size: 32px;
+  }
+
+  .cv-about-hero-copy > p {
+    font-size: 13px;
+  }
+
+  .cv-about-hero-actions {
+    flex-direction: column;
+  }
+
+  .cv-about-btn {
+    width: 100%;
+  }
+
+  .cv-about-hero-trust {
+    gap: 12px;
+  }
+
+  .cv-about-hero-trust span {
+    font-size: 9px;
+  }
+
+  .cv-about-centered-heading h2 {
+    font-size: 26px;
+  }
+
+  .cv-about-tech-grid,
+  .cv-about-feature-grid,
+  .cv-about-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-about-tech-card,
+  .cv-about-feature-card {
+    min-height: 190px;
+  }
+
+  .step-arrow {
+    display: none;
+  }
+
+  .cv-about-image-brand-card {
+    top: 12px;
+    right: 12px;
+    padding: 8px 10px;
+  }
+
+  .cv-about-image-brand-card strong {
+    font-size: 10px;
+  }
+
+  .cv-about-image-brand-card small {
+    font-size: 8px;
+  }
+
+  .cv-about-disease-panel {
+    right: 12px;
+    bottom: 12px;
+    padding: 11px;
+  }
+
+  .cv-about-story-badge {
+    top: 18px;
+    right: -2px;
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .cv-about-responsible-card {
+    flex-direction: column;
+  }
+
+  .cv-about-cta-card {
+    padding: 48px 18px;
+  }
+
+  .cv-about-cta-card h2 {
+    font-size: 25px;
+  }
+}

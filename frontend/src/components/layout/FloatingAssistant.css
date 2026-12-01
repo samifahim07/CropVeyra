@@ -1,0 +1,244 @@
+
+/* =====================================
+   CROPVEYRA FLOATING AI ASSISTANT
+===================================== */
+
+.cv-floating-assistant-launcher {
+  position: fixed;
+  right: 26px;
+  bottom: 25px;
+  z-index: 10001;
+
+  width: 64px;
+  height: 64px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  border: 0;
+  border-radius: 19px;
+
+  background: #17633e;
+  cursor: pointer;
+
+  box-shadow: 0 8px 28px rgba(15, 75, 44, .28);
+
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.cv-floating-assistant-launcher:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 32px rgba(15, 75, 44, .35);
+}
+
+.cv-floating-assistant-launcher img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 19px;
+}
+
+.cv-floating-assistant-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+
+  width: 13px;
+  height: 13px;
+
+  border: 2px solid #fff;
+  border-radius: 50%;
+
+  background: #40cf72;
+}
+
+/* Animated pulse */
+
+.cv-floating-assistant-launcher::after {
+  content: "";
+
+  position: absolute;
+  inset: -5px;
+
+  border: 2px solid rgba(35, 119, 67, .35);
+  border-radius: 23px;
+
+  animation: cvAssistantPulse 2.4s infinite;
+  pointer-events: none;
+}
+
+@keyframes cvAssistantPulse {
+  0% {
+    transform: scale(1);
+    opacity: .8;
+  }
+
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* =====================================
+   CHATBOT POPUP
+===================================== */
+
+.cv-floating-assistant-panel {
+  position: fixed;
+  right: 26px;
+  bottom: 105px;
+
+  z-index: 10000;
+
+  width: 420px;
+  height: min(680px, calc(100vh - 125px));
+
+  overflow: hidden;
+
+  border: 1px solid #dce9dc;
+  border-radius: 22px;
+
+  background: #fff;
+
+  box-shadow: 0 20px 65px rgba(16, 57, 35, .20);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(18px) scale(.97);
+  transform-origin: bottom right;
+
+  transition:
+    opacity .25s ease,
+    transform .25s ease,
+    visibility .25s ease;
+}
+
+.cv-floating-assistant-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0) scale(1);
+}
+
+/* =====================================
+   EMBEDDED ASSISTANT LAYOUT
+===================================== */
+
+.cv-floating-assistant-panel .cv-assistant-compact {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.cv-floating-assistant-panel .cv-assistant-container {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.cv-floating-assistant-panel .cv-assistant-header,
+.cv-floating-assistant-panel .cv-assistant-footer {
+  display: none !important;
+}
+
+.cv-floating-assistant-panel .cv-chat-window {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cv-floating-assistant-panel .cv-chat-topbar {
+  flex-shrink: 0;
+  min-height: 68px;
+  padding: 12px 15px;
+}
+
+.cv-floating-assistant-panel .cv-chat-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+
+  padding: 18px 15px;
+  overflow-y: auto;
+}
+
+.cv-floating-assistant-panel .cv-chat-input-area {
+  flex-shrink: 0;
+  padding: 13px 13px 11px;
+}
+
+.cv-floating-assistant-panel .cv-chat-welcome {
+  padding: 8px 0;
+}
+
+.cv-floating-assistant-panel .cv-welcome-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 14px;
+}
+
+.cv-floating-assistant-panel .cv-chat-welcome > h2 {
+  font-size: 20px;
+}
+
+.cv-floating-assistant-panel .cv-suggestions-heading {
+  margin: 20px 0 12px;
+}
+
+.cv-floating-assistant-panel .cv-suggestion-grid {
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.cv-floating-assistant-panel .cv-suggestion-card {
+  min-height: 72px;
+  padding: 11px;
+}
+
+.cv-floating-assistant-panel .cv-chat-messages {
+  gap: 17px;
+}
+
+.cv-floating-assistant-panel .cv-message-content {
+  max-width: 88%;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+
+  .cv-floating-assistant-launcher {
+    right: 15px;
+    bottom: 15px;
+
+    width: 58px;
+    height: 58px;
+  }
+
+  .cv-floating-assistant-panel {
+    right: 10px;
+    bottom: 88px;
+
+    width: calc(100vw - 20px);
+    height: min(650px, calc(100dvh - 105px));
+
+    border-radius: 18px;
+  }
+}
