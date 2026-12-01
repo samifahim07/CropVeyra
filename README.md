@@ -396,12 +396,17 @@ For changes to model training or evaluation, include the dataset split, checkpoi
 6.  React Documentation: https://react.dev/learn
 7.  Vite Documentation: https://vite.dev/guide/
 
-##  Project Team
+## Project Team
 
-**CropVeyra AI** is an academic project developed by a two-member team.
+**CropVeyra AI** is an academic project developed by a two-member team from the Department of Computer Science and Engineering, East West University.
 
-- Project contributors: Nahian Kabir Siam
-- Department / Institution: Dept of CSE,  East West University .
+### Project Contributors
+
+- **Nahian Kabir Siam** — [GitHub Profile](https://github.com/nahiansiam)
+- **Fahim Abrar Chowdhury** — [GitHub Profile](https://github.com/samifahim07)
+
+**Department:** Computer Science and Engineering (CSE)  
+**Institution:** East West University
 
 ##  License
 
