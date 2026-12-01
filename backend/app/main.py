@@ -1,8 +1,10 @@
 
 # ==========================================
-# CropVeyra AI - Main FastAPI Application
+# CropVeyra AI - Production FastAPI Backend
+# ONNX Runtime | CPU-only
 # ==========================================
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -15,13 +17,12 @@ from app.routes.chat import router as chat_router
 
 
 # ==========================================
-# Model Loading - Application Startup
+# Model Loading - Once at Startup
 # ==========================================
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    # Load trained model only once
     model, class_to_idx, device = load_cropveyra_model()
 
     app.state.model = model
@@ -29,6 +30,9 @@ async def lifespan(app: FastAPI):
     app.state.device = device
 
     yield
+
+    # Release model reference at shutdown
+    app.state.model = None
 
 
 # ==========================================
@@ -51,20 +55,34 @@ app = FastAPI(
 # CORS Configuration
 # ==========================================
 
+default_origins = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+]
+
+configured_origins = os.getenv("FRONTEND_URLS", "")
+
+frontend_origins = [
+    origin.strip().rstrip("/")
+    for origin in configured_origins.split(",")
+    if origin.strip()
+]
+
+allowed_origins = list(
+    dict.fromkeys(default_origins + frontend_origins)
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://localhost:3000"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"]
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
 # ==========================================
-# Register Prediction API
+# API Routes
 # ==========================================
 
 app.include_router(
@@ -72,11 +90,6 @@ app.include_router(
     prefix="/api",
     tags=["Plant Disease Prediction"]
 )
-
-
-# ==========================================
-# Register Gemini Chatbot API
-# ==========================================
 
 app.include_router(
     chat_router,
@@ -95,7 +108,9 @@ async def root():
     return {
         "success": True,
         "project": "CropVeyra AI",
-        "message": "CropVeyra AI API is running!"
+        "message": "CropVeyra AI API is running!",
+        "inference_engine": "ONNX Runtime",
+        "device": "CPU"
     }
 
 
@@ -106,10 +121,14 @@ async def root():
 @app.get("/health")
 async def health():
 
+    model = getattr(app.state, "model", None)
+
     return {
         "success": True,
-        "model_loaded": hasattr(app.state, "model"),
-        "device": str(
-            getattr(app.state, "device", "unavailable")
+        "model_loaded": model is not None,
+        "device": getattr(
+            app.state,
+            "device",
+            "unavailable"
         )
     }

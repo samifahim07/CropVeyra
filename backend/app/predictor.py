@@ -1,69 +1,47 @@
 
 # ==========================================
-# CropVeyra AI - Advanced Prediction Engine
+# CropVeyra AI - ONNX Prediction Engine
 # Top-3 Prediction + Uncertainty Estimation
 # ==========================================
 
-import torch
+import numpy as np
 
 from app.preprocessing import preprocess_image
 
 
-def predict_disease(image, model, class_to_idx, device):
+def predict_disease(image, model, class_to_idx, device=None):
 
     # 1. Preprocess uploaded image
-    image_tensor = preprocess_image(image)
+    image_array = preprocess_image(image)
 
-    image_tensor = image_tensor.to(device)
+    # 2. Generate ONNX prediction
+    outputs = model.run(
+        ["output"],
+        {"input": image_array}
+    )[0]
 
-    # 2. Generate predictions
-    with torch.inference_mode():
+    # Stable softmax
+    logits = outputs[0].astype(np.float64)
 
-        outputs = model(image_tensor)
+    shifted_logits = logits - np.max(logits)
 
-        probabilities = torch.softmax(outputs, dim=1)
+    exp_logits = np.exp(shifted_logits)
 
-        # Get Top-3 predictions
-        top_values, top_indices = torch.topk(
-            probabilities,
-            k=min(3, probabilities.shape[1]),
-            dim=1
-        )
+    probabilities = exp_logits / np.sum(exp_logits)
 
-        # Calculate normalized entropy
-        epsilon = 1e-12
+    # 3. Top-3 predictions
+    top_indices = np.argsort(probabilities)[::-1][:3]
 
-        entropy = -torch.sum(
-            probabilities * torch.log(probabilities + epsilon),
-            dim=1
-        )
+    top_predictions = []
 
-        num_classes = probabilities.shape[1]
-
-        normalized_entropy = (
-            entropy / torch.log(
-                torch.tensor(
-                    num_classes,
-                    dtype=probabilities.dtype,
-                    device=device
-                )
-            )
-        ) * 100
-
-    # 3. Reverse class mapping
     idx_to_class = {
         int(idx): name
         for name, idx in class_to_idx.items()
     }
 
-    # 4. Build Top-3 predictions
-    top_predictions = []
+    for rank, predicted_idx in enumerate(top_indices):
 
-    for rank in range(top_indices.shape[1]):
-
-        predicted_idx = top_indices[0, rank].item()
-
-        predicted_class = idx_to_class[predicted_idx]
+        predicted_class = idx_to_class[int(predicted_idx)]
 
         plant_name, disease_name = predicted_class.split(
             "___", 1
@@ -78,13 +56,26 @@ def predict_disease(image, model, class_to_idx, device):
             "disease_name": disease_name.replace("_", " "),
 
             "confidence": round(
-                top_values[0, rank].item() * 100,
+                float(probabilities[predicted_idx]) * 100,
                 2
             ),
 
             "predicted_class": predicted_class
 
         })
+
+    # 4. Normalized entropy
+    epsilon = 1e-12
+
+    entropy = -np.sum(
+        probabilities * np.log(probabilities + epsilon)
+    )
+
+    num_classes = len(probabilities)
+
+    normalized_entropy = (
+        entropy / np.log(num_classes)
+    ) * 100
 
     # 5. Primary prediction
     best_prediction = top_predictions[0]
@@ -103,7 +94,7 @@ def predict_disease(image, model, class_to_idx, device):
         "top_predictions": top_predictions,
 
         "normalized_entropy": round(
-            normalized_entropy.item(),
+            float(normalized_entropy),
             2
         ),
 

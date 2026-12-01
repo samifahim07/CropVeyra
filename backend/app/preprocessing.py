@@ -1,33 +1,57 @@
+
+# ==========================================
+# CropVeyra AI - Lightweight Image Preprocessing
+# ONNX CPU Inference
+# ==========================================
+
+import numpy as np
 from PIL import Image
-from torchvision import transforms
 
 
-# Image transformation
-inference_transform = transforms.Compose([
+# ImageNet normalization values
+MEAN = np.array(
+    [0.485, 0.456, 0.406],
+    dtype=np.float32
+).reshape(1, 1, 3)
 
-    # Resize image
-    transforms.Resize((224, 224)),
-
-    # Convert image to tensor
-    transforms.ToTensor(),
-
-    # ImageNet normalization
-    transforms.Normalize(
-        mean=[0.485, 0.456, 0.406],
-        std=[0.229, 0.224, 0.225]
-    )
-])
+STD = np.array(
+    [0.229, 0.224, 0.225],
+    dtype=np.float32
+).reshape(1, 1, 3)
 
 
 def preprocess_image(image: Image.Image):
 
-    # Convert image to RGB
+    # Convert to RGB
     image = image.convert("RGB")
 
-    # Apply transformations
-    image_tensor = inference_transform(image)
+    # Resize to ResNet-18 input dimensions
+    image = image.resize(
+        (224, 224),
+        Image.Resampling.BILINEAR
+    )
 
-    # Add batch dimension
-    image_tensor = image_tensor.unsqueeze(0)
+    # Convert to float32 [0, 1]
+    image_array = np.asarray(
+        image,
+        dtype=np.float32
+    ) / 255.0
 
-    return image_tensor
+    # ImageNet normalization
+    image_array = (image_array - MEAN) / STD
+
+    # HWC -> NCHW and add batch dimension
+    image_array = np.transpose(
+        image_array,
+        (2, 0, 1)
+    )
+
+    image_array = np.expand_dims(
+        image_array,
+        axis=0
+    )
+
+    return np.ascontiguousarray(
+        image_array,
+        dtype=np.float32
+    )
