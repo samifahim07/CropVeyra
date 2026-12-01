@@ -400,9 +400,8 @@ For changes to model training or evaluation, include the dataset split, checkpoi
 
 **CropVeyra AI** is an academic project developed by a two-member team.
 
-- Project contributors: Add team member names here.
-- Department / Institution: Add department and institution here.
-- Supervisor: Add supervisor name here.
+- Project contributors: Nahian Kabir Siam
+- Department / Institution: Dept of CSE,  East West University .
 
 ##  License
 
