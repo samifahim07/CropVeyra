@@ -402,8 +402,10 @@ For changes to model training or evaluation, include the dataset split, checkpoi
 
 ### Project Contributors
 
-- **Nahian Kabir Siam** — [GitHub Profile](https://github.com/nahiansiam)
 - **Fahim Abrar Chowdhury** — [GitHub Profile](https://github.com/samifahim07)
+
+- **Nahian Kabir Siam** — [GitHub Profile](https://github.com/nahiansiam)
+
 
 **Department:** Computer Science and Engineering (CSE)  
 **Institution:** East West University
