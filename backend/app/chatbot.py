@@ -197,7 +197,7 @@ async def call_gemini(prompt):
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
             temperature=0.4,
-            max_output_tokens=600
+            max_output_tokens=2000
         )
     )
 
@@ -237,7 +237,7 @@ async def call_groq(prompt):
             }
         ],
 
-        max_completion_tokens=600
+        max_completion_tokens=2000
     )
 
     answer = response.choices[0].message.content
@@ -377,7 +377,7 @@ async def _produce_gemini_stream(prompt, queue):
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTION,
                 temperature=0.4,
-                max_output_tokens=600
+                max_output_tokens=2000
             )
         )
 
@@ -444,7 +444,7 @@ async def _produce_groq_stream(prompt, queue):
                 }
             ],
 
-            max_completion_tokens=600,
+            max_completion_tokens=2000,
 
             stream=True
         )
